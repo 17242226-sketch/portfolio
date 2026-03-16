@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedro Prysthon | Portfolio Profissional</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-deep: #0a0a0f;
+            --bg-card: #12121a;
+            --accent: #00d4ff; /* Ciano Acetinado */
+            --text-main: #e0e0e6;
+            --text-dim: #9494a3;
+            --border: rgba(255, 255, 255, 0.08);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Source Sans 3', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        /* --- Components --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.8rem 1.6rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            margin-left: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            filter: brightness(1.1);
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid transparent;
+        }
+
+        nav.scrolled {
+            padding: 1rem 0;
+            background: rgba(10, 10, 15, 0.8);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: var(--accent);
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 20%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text span {
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            color: var(--text-dim);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        /* --- Sections --- */
+        section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-header h2::after {
+            content: "";
+            height: 1px;
+            flex-grow: 1;
+            background: var(--border);
+        }
+
+        /* --- Skills --- */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            transition: var(--transition);
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* --- Projects --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .project-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .project-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .project-card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            min-height: 4.5em;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .project-tags span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* --- Experience --- */
+        .experience-item {
+            margin-bottom: 3rem;
+            position: relative;
+            padding-left: 2rem;
+            border-left: 1px solid var(--border);
+        }
+
+        .experience-item::before {
+            content: "";
+            position: absolute;
+            left: -5px;
+            top: 0;
+            width: 9px;
+            height: 9px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .exp-meta {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-desc {
+            color: var(--text-dim);
+            max-width: 800px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 5rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+
+        /* SVG Icons Inline */
+        .icon {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-text h1 { font-size: 3rem; }
+            .btn-outline { margin-left: 0; margin-top: 1rem; width: 100%; text-align: center; }
+            .btn-primary { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="container nav-content">
+            <div class="logo">P.PRYSTHON</div>
+            <div class="nav-links">
+                <a href="#about">Sobre</a>
+                <a href="#projects">Projetos</a>
+                <a href="#experience">Experiência</a>
+                <a href="https://www.linkedin.com/in/pedroprysthon/" target="_blank">Contato</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero container visible">
+            <div class="hero-text">
+                <h1>Pedro <span>Prysthon</span></h1>
+                <p class="hero-sub">Engenheiro de Dados focado em arquitetura escalável, automação de pipelines e transformação de dados brutos em inteligência de negócio.</p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn btn-primary">Ver Projetos</a>
+                    <a href="https://www.linkedin.com/in/pedroprysthon/" target="_blank" class="btn btn-outline">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="container">
+            <div class="section-header">
+                <h2>Sobre Mim</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;">
+                <div>
+                    <p style="font-size: 1.1rem; color: var(--text-dim); margin-bottom: 2rem;">
+                        Sou apaixonado por construir sistemas que lidam com grandes volumes de dados de forma eficiente. Tenho experiência prática na criação de fluxos de ETL, integração de APIs e otimização de infraestrutura em nuvem, garantindo que o dado esteja sempre disponível e confiável para tomadas de decisão estratégicas.
+                    </p>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 1.5rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px;">Core Stack</h3>
+                    <div class="skills-grid">
+                        <span class="skill-tag">Python (Pandas/PySpark)</span>
+                        <span class="skill-tag">SQL (PostgreSQL/BigQuery)</span>
+                        <span class="skill-tag">AWS / Azure</span>
+                        <span class="skill-tag">Airflow</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Terraform</span>
+                        <span class="skill-tag">ETL/ELT</span>
+                        <span class="skill-tag">Data Warehousing</span>
+                        <span class="skill-tag">Git/CI-CD</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="container">
+            <div class="section-header">
+                <h2>Projetos Selecionados</h2>
+            </div>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-tags"><span>Data Engineering</span></div>
+                    <br>
+                    <h3>Pipeline ETL Automatizado</h3>
+                    <p>Desenvolvimento de um pipeline robusto que extrai dados de fontes diversas, realiza limpeza e carrega em um Data Warehouse na nuvem.</p>
+                    <div class="project-tags">
+                        <span>Python</span> • <span>SQL</span> • <span>AWS</span>
+                    </div>
+                    <br>
+                    <a href="#" style="color: var(--accent); text-decoration: none; font-weight: 600;">Ver Repositório →</a>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-tags"><span>Business Intelligence</span></div>
+                    <br>
+                    <h3>Dashboard de Analytics</h3>
+                    <p>Criação de visualizações interativas para monitoramento de KPIs de performance em tempo real, integrando Streamlit e bancos de dados SQL.</p>
+                    <div class="project-tags">
+                        <span>Python</span> • <span>Streamlit</span> • <span>Postgres</span>
+                    </div>
+                    <br>
+                    <a href="#" style="color: var(--accent); text-decoration: none; font-weight: 600;">Ver Repositório →</a>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-tags"><span>Automation</span></div>
+                    <br>
+                    <h3>Web Scraper Escalável</h3>
+                    <p>Ferramenta para extração massiva de dados da web com tratamento de concorrência e armazenamento estruturado para análise posterior.</p>
+                    <div class="project-tags">
+                        <span>BeautifulSoup</span> • <span>Selenium</span> • <span>MongoDB</span>
+                    </div>
+                    <br>
+                    <a href="#" style="color: var(--accent); text-decoration: none; font-weight: 600;">Ver Repositório →</a>
+                </article>
+            </div>
+        </section>
+
+        <section id="experience" class="container">
+            <div class="section-header">
+                <h2>Experiência Profissional</h2>
+            </div>
+            
+            <div class="experience-item">
+                <div class="exp-meta">2023 — Presente</div>
+                <h3 class="exp-title">Engenheiro de Dados</h3>
+                <p class="exp-desc">Atuação no design e manutenção de pipelines de dados, otimização de queries SQL e suporte à equipe de ciência de dados com infraestrutura escalável.</p>
+            </div>
+
+            <div class="experience-item">
+                <div class="exp-meta">2021 — 2023</div>
+                <h3 class="exp-title">Analista de Dados Júnior</h3>
+                <p class="exp-desc">Processamento de dados brutos para relatórios executivos, automação de planilhas e auxílio na migração de bancos de dados locais para a nuvem.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/pedroprysthon/" target="_blank">LinkedIn</a>
+                <a href="https://github.com/" target="_blank">GitHub</a>
+                <a href="mailto:pedro.prysthon@exemplo.com">E-mail</a>
+            </div>
+            <p class="copyright">© 2024 Pedro Prysthon. Desenvolvido com foco em performance e dados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for Section Fade-in
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Soft Hover Effect Logic (Optional Enhancement)
+        const cards = document.querySelectorAll('.project-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body>
+</html>
